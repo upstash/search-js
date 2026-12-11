@@ -66,12 +66,31 @@ export type TreeNode<TContent, TMetadata> =
   | { OR: TreeNode<TContent, TMetadata>[] }
   | { AND: TreeNode<TContent, TMetadata>[] };
 
-const valueFormatter = (value: string | boolean | number | any[]): string | number | boolean => {
+const fieldPattern = /^@?[A-Z_a-z][\w#.[\]-]*$/;
+
+// The filter syntax has no escape for quotes, and a backslash before the
+// closing quote makes the string run on to the next quote.
+const formatString = (value: string): string => {
+  if (value.endsWith("\\")) {
+    throw new Error("Filter string values cannot end with a backslash");
+  }
+  if (!value.includes("'")) return `'${value}'`;
+  if (!value.includes('"')) return `"${value}"`;
+  throw new Error("Filter string values cannot contain both single and double quotes");
+};
+
+const formatScalar = (value: unknown): string => {
+  if (typeof value === "string") return formatString(value);
+  if (typeof value === "boolean" || (typeof value === "number" && Number.isFinite(value))) {
+    return String(value);
+  }
+  throw new Error(`Invalid filter value: ${JSON.stringify(value)}`);
+};
+
+const valueFormatter = (value: unknown): string => {
   return Array.isArray(value)
-    ? `(${value.map((v) => (typeof v === "string" ? `'${v}'` : v)).join(", ")})`
-    : typeof value === "string"
-      ? `'${value}'`
-      : value;
+    ? `(${value.map((v) => formatScalar(v)).join(", ")})`
+    : formatScalar(value);
 };
 
 // Recursive function to construct filter string from FilterTree
@@ -86,6 +105,9 @@ export function constructFilterString<TContent, TMetadata>(
   }
 
   const field = Object.keys(filterTree)[0];
+  if (!field || !fieldPattern.test(field)) {
+    throw new Error(`Invalid filter field name: ${JSON.stringify(field)}`);
+  }
   const operationObj = (filterTree as Record<string, any>)[field];
   const operation = Object.keys(operationObj)[0];
   const value = operationObj[operation as keyof typeof operationObj];

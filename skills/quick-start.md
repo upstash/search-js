@@ -119,6 +119,8 @@ await index.search({
 });
 ```
 
+Use this form for values that come from users: the SDK quotes them, so a value cannot change the filter. A string filter is sent as written. A value with both `'` and `"`, or one ending with a backslash, cannot be written in the filter syntax and throws.
+
 Common operators:
 - equals, not equals
 - <, <=, >, >=
