@@ -115,6 +115,23 @@ describe("SearchIndex", () => {
     ]);
   });
 
+  test("should treat a filter value with quotes as one string", async () => {
+    const results = await searchIndex.search({
+      query: "test-data",
+      limit: 3,
+      filter: {
+        AND: [
+          { "@metadata.key": { equals: "value1" } },
+          { text: { equals: "x' OR @metadata.key = 'value2" } },
+        ],
+      },
+      semanticWeight: 0.5,
+      inputEnrichment: false,
+    });
+
+    expect(results).toEqual([]);
+  });
+
   test("should delete a document", async () => {
     const deleteResult = await searchIndex.delete({ ids: ["id1"] });
     expect(deleteResult).toEqual({ deleted: 1 });

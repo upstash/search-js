@@ -39,9 +39,41 @@ describe("constructFilterString", () => {
       expect(constructFilterString(filter)).toBe("name = ''");
     });
 
-    test("should handle string with special characters", () => {
+    test("should use double quotes for a string with a single quote", () => {
+      const filter = { name: { equals: "O'Brien" } };
+      expect(constructFilterString(filter)).toBe(`name = "O'Brien"`);
+    });
+
+    test("should use single quotes for a string with a double quote", () => {
+      const filter = { name: { equals: 'say "hi"' } };
+      expect(constructFilterString(filter)).toBe(`name = 'say "hi"'`);
+    });
+
+    test("should keep a value with filter syntax inside one string", () => {
+      const filter = {
+        AND: [
+          { "@metadata.visibility": { equals: "public" } },
+          { "@metadata.name": { equals: "x' OR @metadata.visibility = 'private" } },
+        ],
+      } as any;
+      expect(constructFilterString(filter)).toBe(
+        `(@metadata.visibility = 'public' AND @metadata.name = "x' OR @metadata.visibility = 'private")`
+      );
+    });
+
+    test("should quote each string of an in operation on its own", () => {
+      const filter = { name: { in: ["O'Brien", 'say "hi"', "plain"] } };
+      expect(constructFilterString(filter)).toBe(`name IN ("O'Brien", 'say "hi"', 'plain')`);
+    });
+
+    test("should throw for a string with both quote types", () => {
       const filter = { name: { equals: 'John\'s "data"' } };
-      expect(constructFilterString(filter)).toBe("name = 'John's \"data\"'");
+      expect(() => constructFilterString(filter)).toThrow();
+    });
+
+    test("should throw for a string ending with a backslash", () => {
+      const filter = { name: { equals: "ends\\" } };
+      expect(() => constructFilterString(filter)).toThrow();
     });
   });
 
@@ -290,6 +322,31 @@ describe("constructFilterString", () => {
     test("should throw error for missing operation", () => {
       const filter = { name: {} } as any;
       expect(() => constructFilterString(filter)).toThrow();
+    });
+
+    test("should throw error for a nested array value", () => {
+      const filter = { name: { in: [["a) OR b IN (1"]] } } as any;
+      expect(() => constructFilterString(filter)).toThrow();
+    });
+
+    test("should throw error for an object value", () => {
+      const filter = { name: { equals: { toString: () => "1 OR b = 1" } } } as any;
+      expect(() => constructFilterString(filter)).toThrow();
+    });
+
+    test("should throw error for a non-finite number", () => {
+      const filter = { count: { equals: Number.NaN } } as any;
+      expect(() => constructFilterString(filter)).toThrow();
+    });
+
+    test("should throw error for a field name with filter syntax", () => {
+      const filter = { "a = 1 OR b": { equals: 1 } } as any;
+      expect(() => constructFilterString(filter)).toThrow();
+    });
+
+    test("should accept nested and indexed field names", () => {
+      const filter = { "@metadata.tags[#-1]": { equals: "a" } } as any;
+      expect(constructFilterString(filter)).toBe("@metadata.tags[#-1] = 'a'");
     });
   });
 
