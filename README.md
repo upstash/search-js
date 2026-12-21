@@ -1,4 +1,9 @@
-# Upstash AI Search ![npm (scoped)](https://img.shields.io/npm/v/@upstash/search) ![npm bundle size](https://img.shields.io/bundlephobia/minzip/@upstash/search) ![npm weekly download](https://img.shields.io/npm/dw/%40upstash%2Fsearch)
+# Upstash AI Search
+
+![npm (scoped)](https://img.shields.io/npm/v/@upstash/search)
+![npm bundle size](https://img.shields.io/bundlejs/size/@upstash/search)
+![npm weekly download](https://img.shields.io/npm/dw/%40upstash%2Fsearch)
+[![skills.sh](https://skills.sh/b/upstash/skills)](https://skills.sh/upstash/skills/upstash-search-js)
 
 > [!NOTE]  
 > **This project is in GA Stage.**
@@ -36,7 +41,16 @@ npm install @upstash/search
 
 ### Create Database
 
-Create a new database on [Upstash](https://console.upstash.com/search)
+If you are using an AI agent, give it this prompt:
+
+```
+Read https://upstash.com/get-started.md and set up Upstash,
+then create a Search database and add its credentials to my .env
+```
+
+This connects the [Upstash MCP server](https://upstash.com/docs/agent-resources/mcp) and installs the Upstash skills.
+
+To do it by hand instead, create a database in the [Upstash Console](https://console.upstash.com/search). See [Create a Database](https://upstash.com/docs/search/overall/getstarted#create-a-database) in the docs for the steps.
 
 ## Basic Usage:
 
@@ -160,3 +174,13 @@ await index.reset();
 const info = await search.info();
 console.log(info);
 ```
+
+## Agent Skills
+
+The [Upstash skills](https://skills.sh/upstash/skills) teach coding agents how to use this SDK and other Upstash products. Install them with:
+
+```bash
+npx skills add upstash/skills
+```
+
+See the [docs](https://upstash.com/docs/agent-resources/skills) for other ways to install them.
