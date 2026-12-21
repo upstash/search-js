@@ -41,7 +41,9 @@ npm install @upstash/search
 
 ### Create Database
 
-Create a new database on [Upstash](https://console.upstash.com/search)
+> **Using an AI agent?** Give it this prompt: "Read https://upstash.com/get-started.md and set up Upstash, then create a Search database and add its credentials to my .env". This connects the [Upstash MCP server](https://upstash.com/docs/agent-resources/mcp) and installs the Upstash skills. To do it by hand, follow the steps below.
+
+Create a database in the [Upstash Console](https://console.upstash.com/search). See [Create a Database](https://upstash.com/docs/search/overall/getstarted#create-a-database) in the docs for the steps.
 
 ## Basic Usage:
 
@@ -165,3 +167,13 @@ await index.reset();
 const info = await search.info();
 console.log(info);
 ```
+
+## Agent Skills
+
+The [`upstash-search-js`](https://skills.sh/upstash/skills/upstash-search-js) skill teaches coding agents how to use this SDK. Install it with:
+
+```bash
+npx skills add upstash/skills --skill upstash-search-js
+```
+
+Leave out `--skill` to choose from all Upstash skills. See the [docs](https://upstash.com/docs/agent-resources/skills) for other ways to install them.
