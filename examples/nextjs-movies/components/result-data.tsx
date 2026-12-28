@@ -17,31 +17,31 @@ export default function ResultData({
 
   if (state.data?.code === ResultCode.UnknownError) {
     return (
-      <div className="text-red-600">
-        <h3>An error occurred, please try again.</h3>
+      <div role="alert">
+        <p>An error occurred, please try again.</p>
       </div>
     );
   }
 
   if (state.data?.code === ResultCode.MinLengthError) {
     return (
-      <div className="text-red-600">
-        <h3>
+      <div role="alert">
+        <p>
           Please enter at least 2 characters to start searching for movies.
-        </h3>
+        </p>
       </div>
     );
   }
 
   if (state.data?.code === ResultCode.Empty) {
     return (
-      <ol className="grid gap-6 text-lg">
+      <ol className="grid gap-4">
         <li>
-          <h4 className="opacity-60">
+          <p className="text-neutral-600 dark:text-neutral-400">
             Search movies by title, genre, or description...
-          </h4>
+          </p>
           <button
-            className="underline font-bold"
+            className="cursor-pointer text-left underline underline-offset-4"
             onClick={() => {
               onChangeQuery("an epic space adventure");
               setTimeout(() => onSubmit(), 100);
@@ -52,11 +52,11 @@ export default function ResultData({
         </li>
 
         <li>
-          <h4 className="opacity-60">
+          <p className="text-neutral-600 dark:text-neutral-400">
             Find movies by plot, characters, or themes...
-          </h4>
+          </p>
           <button
-            className="underline font-bold"
+            className="cursor-pointer text-left underline underline-offset-4"
             onClick={() => {
               onChangeQuery("a crime saga about a powerful mafia family");
               setTimeout(() => onSubmit(), 100);
@@ -67,11 +67,11 @@ export default function ResultData({
         </li>
 
         <li>
-          <h4 className="opacity-60 font-bold">
+          <p className="text-neutral-600 dark:text-neutral-400">
             Type a movie’s storyline, genre, or cast...
-          </h4>
+          </p>
           <button
-            className="underline font-bold"
+            className="cursor-pointer text-left underline underline-offset-4"
             onClick={() => {
               onChangeQuery("a sci-fi film where reality is questioned by a computer hacker");
               setTimeout(() => onSubmit(), 100);
@@ -84,12 +84,16 @@ export default function ResultData({
     );
   }
 
+  if (state.data?.movies.length === 0) {
+    return <p>No movies found. Did you run the upsert script?</p>;
+  }
+
   return (
-    <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 md:gap-8">
+    <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
       {state.data?.movies.map((movie) => (
         <a
           key={movie.metadata?.movie_id}
-          className="hover:shadow-2xl hover:border-gray-500 transition bg-white border border-gray-200 rounded-2xl overflow-hidden"
+          className="overflow-hidden rounded-md border border-neutral-200 bg-white hover:border-neutral-500 dark:border-neutral-800 dark:bg-neutral-900"
           href={movie.metadata?.imdb_link || ""}
           target="_blank"
         >
@@ -101,10 +105,10 @@ export default function ResultData({
             className="w-full object-cover object-top"
           />
 
-          <div className="p-4">
-            <h3 className="font-bold text-xl">{movie.metadata?.name}</h3>
+          <div className="p-3">
+            <h3 className="font-medium">{movie.metadata?.name}</h3>
 
-            <div className="mt-4 flex justify-center flex-wrap gap-1.5 text-sm">
+            <div className="mt-2 flex flex-wrap gap-1.5 text-xs">
               <KeyValue label="Release" value={movie.metadata?.release_year!} />
               <KeyValue label="Rating" value={movie.metadata?.vote_average!} />
               <KeyValue

@@ -15,7 +15,7 @@ export default function SearchForm({
 }) {
   return (
     <form
-      className="flex flex-col sm:flex-row max-w-screen-md mx-auto items-center rounded-xl gap-2"
+      className="flex max-w-[640px] gap-2"
       onSubmit={(e) => {
         e.preventDefault();
         return onSubmit();
@@ -27,13 +27,14 @@ export default function SearchForm({
         value={query}
         onChange={(e) => onChangeQuery(e.target.value)}
         placeholder="Search for a movie..."
-        className="grow w-full sm:w-auto h-12 rounded-lg border border-indigo-300 px-4 text-xl"
+        aria-label="Search for a movie"
+        className="min-w-0 grow rounded-md border border-neutral-300 bg-white px-3 py-2 dark:border-neutral-700 dark:bg-neutral-900"
         disabled={state.isFetching}
       />
       <button
         type="submit"
         className={cn(
-          "h-12 w-full sm:w-auto text-xl px-4 bg-indigo-900 text-indigo-50 rounded-lg",
+          "cursor-pointer rounded-md bg-[#00C98D] px-4 py-2 font-medium text-neutral-950 hover:bg-[#00b880] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current",
           state.isFetching && "opacity-50",
         )}
         disabled={state.isFetching}
