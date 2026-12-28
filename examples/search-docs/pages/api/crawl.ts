@@ -3,6 +3,12 @@ import { crawlAndIndex } from "@upstash/search-crawler"
  
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method === 'POST') {
+    // Only accept callers that know the secret, otherwise anyone could start a crawl
+    const secret = process.env.CRAWL_SECRET
+    if (!secret || req.headers.authorization !== `Bearer ${secret}`) {
+      return res.status(401).json({ error: "Unauthorized" });
+    }
+
     const { docsUrl, index } = req.body;
     const upstashUrl = process.env.NEXT_PUBLIC_UPSTASH_SEARCH_URL!
     const upstashRestToken = process.env.UPSTASH_SEARCH_REST_TOKEN!

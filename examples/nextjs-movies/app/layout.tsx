@@ -5,9 +5,6 @@ import { Providers } from "@/app/providers";
 export const metadata: Metadata = {
   title: "Movies AI Search",
   description: "AI Search for movies and TV series using TMDB data",
-  icons: {
-    icon: "/favicon-32x32.png",
-  },
 };
 
 export default function RootLayout({
@@ -17,7 +14,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="antialiased min-h-screen bg-gradient-to-b text-indigo-900 from-indigo-500/10">
+      <body>
         <Providers>{children}</Providers>
       </body>
     </html>

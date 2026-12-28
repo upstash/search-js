@@ -74,41 +74,35 @@ async function searchDocs(query: string): Promise<SearchResult[]> {
 
 
 export default function SearchComponent() {
-
   return (
-    <div className="space-y-4">
-      {/* Search Bar */}
-      <div className="max-w-sm mx-auto lg:mx-0">
-        <SearchBar.Dialog>
-          <SearchBar.DialogTrigger placeholder="Search docs..." />
+    <SearchBar.Dialog>
+      <SearchBar.DialogTrigger placeholder="Search docs..." />
 
-          <SearchBar.DialogContent>
-            <SearchBar.Input placeholder="Type to search documentation..." />
-            <SearchBar.Results
-              searchFn={searchDocs}
-            >
-              {(result) => (
-                <SearchBar.Result value={result.id} key={result.id}>
-                  <SearchBar.ResultIcon>
-                    <FileText className="text-gray-600" />
-                  </SearchBar.ResultIcon>
+      <SearchBar.DialogContent>
+        <SearchBar.Input placeholder="Type to search documentation..." />
+        <SearchBar.Results
+          searchFn={searchDocs}
+        >
+          {(result) => (
+            <SearchBar.Result value={result.id} key={result.id}>
+              <SearchBar.ResultIcon>
+                <FileText className="text-gray-600" />
+              </SearchBar.ResultIcon>
 
-                  <SearchBar.ResultContent>
-                    <SearchBar.ResultTitle onClick={() => {
-                      window.open(result.metadata?.url, "_blank")
-                    }}>
+              <SearchBar.ResultContent>
+                <SearchBar.ResultTitle onClick={() => {
+                  window.open(result.metadata?.url, "_blank")
+                }}>
 
-                      {result.content?.title} <span className={`text-xs px-2 py-1 rounded ${getIndexColor(result.indexName || '')}`}>{result.indexName}</span>
-                    </SearchBar.ResultTitle>
+                  {result.content?.title} <span className={`text-xs px-2 py-1 rounded ${getIndexColor(result.indexName || '')}`}>{result.indexName}</span>
+                </SearchBar.ResultTitle>
 
-                    <p className="text-xs text-gray-500 mt-0.5">{`${result.content.fullContent.slice(0, 100)}...`}</p>
-                  </SearchBar.ResultContent>
-                </SearchBar.Result>
-              )}
-            </SearchBar.Results>
-          </SearchBar.DialogContent>
-        </SearchBar.Dialog>
-      </div>
-    </div>
+                <p className="text-xs text-gray-500 mt-0.5">{`${(result.content?.fullContent ?? "").slice(0, 100)}...`}</p>
+              </SearchBar.ResultContent>
+            </SearchBar.Result>
+          )}
+        </SearchBar.Results>
+      </SearchBar.DialogContent>
+    </SearchBar.Dialog>
   )
-} 
+}

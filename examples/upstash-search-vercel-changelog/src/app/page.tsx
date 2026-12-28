@@ -6,7 +6,6 @@ import {
   Button,
   DatePicker,
   Card,
-  List,
   Space,
   Typography,
   Tag,
@@ -113,7 +112,7 @@ export default function Home() {
       {/* Search Section */}
       <div className="max-w-6xl mx-auto px-6 py-8">
         <Card className="shadow-sm border-0 rounded-xl">
-          <Space direction="vertical" size="large" className="w-full">
+          <Space orientation="vertical" size="large" className="w-full">
             <div>
               <Text strong className="block mb-2">
                 Search Query
@@ -216,14 +215,13 @@ export default function Home() {
             </div>
 
             {searchResponse.results.length > 0 ? (
-              <List
-                dataSource={searchResponse.results}
-                renderItem={(item) => (
-                  <Card className="mb-4 shadow-sm border-0 rounded-xl hover:shadow-md transition-shadow">
+              <>
+                {searchResponse.results.map((item) => (
+                  <Card key={item.id} className="mb-4 shadow-sm border-0 rounded-xl hover:shadow-md transition-shadow">
                     <Row gutter={[16, 8]}>
                       <Col xs={24} sm={18}>
                         <Space
-                          direction="vertical"
+                          orientation="vertical"
                           size="small"
                           className="w-full"
                         >
@@ -240,7 +238,7 @@ export default function Home() {
                         </Space>
                       </Col>
                       <Col xs={24} sm={6} className="text-right">
-                        <Space direction="vertical" size="small" align="end">
+                        <Space orientation="vertical" size="small" align="end">
                           <div className="flex flex-col gap-1">
                             <Tag color="blue" className="rounded-full">
                               Score: {item.score.toFixed(2)}
@@ -265,8 +263,8 @@ export default function Home() {
                       </Col>
                     </Row>
                   </Card>
-                )}
-              />
+                ))}
+              </>
             ) : (
               <Card className="shadow-sm border-0 rounded-xl">
                 <Empty

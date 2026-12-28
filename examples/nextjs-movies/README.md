@@ -1,6 +1,7 @@
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fupstash%2Fsearch-js%2Ftree%2Fmain%2Fexamples%2Fnextjs-movies&project-name=upstash-search&repository-name=upstash-search&demo-title=Movies%20AI%20Search%20-%20Upstash%20Search&demo-url=https%3A%2F%2Fupstash-search-movies.vercel.app%2F&products=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22upstash%22%2C%22productSlug%22%3A%22upstash-search%22%2C%22protocol%22%3A%22storage%22%2C%22group%22%3A%22%22%7D%5D)
-
 # Upstash Search - Movies Example
+
+> [!NOTE]
+> Creating new Upstash Search databases is no longer supported. This example works with an existing database. For new projects, use [Redis Search](https://upstash.com/docs/redis/search/introduction).
 
 This is a [Next.js](https://nextjs.org) application demonstrating the semantic search capabilities of [Upstash Search](https://upstash.com/docs/search). It allows you to search for movies using natural language queries and find semantically similar content from a movie dataset.
 
@@ -20,9 +21,8 @@ Follow these steps to get the application running:
     npm install
     ```
 
-2.  **Create Upstash Search Database:**
-    - Go to the [Upstash Console](https://console.upstash.com/search) and create a new Search database.
-    - Once created, copy your `UPSTASH_SEARCH_REST_URL` and `UPSTASH_SEARCH_REST_TOKEN`.
+2.  **Get Your Upstash Search Credentials:**
+    - Go to the [Upstash Console](https://console.upstash.com/search), open your Search database and copy `UPSTASH_SEARCH_REST_URL` and `UPSTASH_SEARCH_REST_TOKEN`.
 
 3.  **Set Environment Variables:**
     Create a `.env` file in the project root and add your credentials:
