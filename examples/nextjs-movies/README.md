@@ -2,6 +2,9 @@
 
 # Upstash Search - Movies Example
 
+> [!NOTE]
+> Creating new Upstash Search databases is no longer supported. This example works with an existing database. For new projects, use [Redis Search](https://upstash.com/docs/redis/search/introduction).
+
 This is a [Next.js](https://nextjs.org) application demonstrating the semantic search capabilities of [Upstash Search](https://upstash.com/docs/search). It allows you to search for movies using natural language queries and find semantically similar content from a movie dataset.
 
 ## Features
@@ -20,9 +23,8 @@ Follow these steps to get the application running:
     npm install
     ```
 
-2.  **Create Upstash Search Database:**
-    - Go to the [Upstash Console](https://console.upstash.com/search) and create a new Search database.
-    - Once created, copy your `UPSTASH_SEARCH_REST_URL` and `UPSTASH_SEARCH_REST_TOKEN`.
+2.  **Get Your Upstash Search Credentials:**
+    - Go to the [Upstash Console](https://console.upstash.com/search), open your Search database and copy `UPSTASH_SEARCH_REST_URL` and `UPSTASH_SEARCH_REST_TOKEN`.
 
 3.  **Set Environment Variables:**
     Create a `.env` file in the project root and add your credentials:

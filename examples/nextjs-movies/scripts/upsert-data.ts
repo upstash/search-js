@@ -1,11 +1,6 @@
-import { config } from 'dotenv';
 import movies from '../app/movies.json';
 import { Dataset } from '@/lib/types';
 import { BATCH_SIZE, INDEX_NAME } from '@/lib/constants';
-
-// Load environment variables
-config();
-
 
 async function main() {
   console.log('Starting data upsert...');
@@ -22,7 +17,7 @@ async function main() {
         };
       });
 
-      await fetch(
+      const response = await fetch(
         `${process.env.UPSTASH_SEARCH_REST_URL}/upsert/${INDEX_NAME}`,
         {
           headers: {
@@ -34,10 +29,15 @@ async function main() {
           keepalive: false,
         }
       );
+
+      if (!response.ok) {
+        throw new Error(`Upsert failed with ${response.status}: ${await response.text()}`);
+      }
+      console.log(`Upserted ${index_ + batch.length} of ${dataset.length} movies`);
     }
-    console.log('✅ Data upserted successfully!');
+    console.log('Data upserted successfully!');
   } catch (error) {
-    console.error('❌ Error upserting data:', error);
+    console.error('Error upserting data:', error);
     process.exit(1);
   }
 }

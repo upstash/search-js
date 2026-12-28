@@ -1,4 +1,4 @@
-import { DOMParser } from 'xmldom';
+import { DOMParser, type Element } from '@xmldom/xmldom';
 
 // Define the interface for our entry data
 interface FeedEntry {
@@ -11,12 +11,12 @@ interface FeedEntry {
 }
 
 // Function to extract text content from XML elements
-function getTextContent(element: Element | null): string {
+function getTextContent(element: Element | null | undefined): string {
   return element?.textContent?.trim() || '';
 }
 
 // Function to get href attribute from link elements
-function getLinkHref(element: Element | null): string {
+function getLinkHref(element: Element | null | undefined): string {
   return element?.getAttribute('href') || '';
 }
 
@@ -57,6 +57,9 @@ async function parseXMLFeed(xmlUrl: string): Promise<FeedEntry[]> {
   try {
     // Fetch the XML content
     const response = await fetch(xmlUrl);
+    if (!response.ok) {
+      throw new Error(`${xmlUrl} responded with ${response.status}`);
+    }
     const xmlContent = await response.text();
 
     // Parse the XML
