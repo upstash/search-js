@@ -153,14 +153,29 @@ describe("constructFilterString", () => {
     });
 
     test("should handle boolean in operation", () => {
-      const filter = { active: { in: [true, false] } } as any;
-      expect(constructFilterString(filter)).toBe("active IN (true, false)");
+      const filter = { active: { in: [true, false] } };
+      expect(constructFilterString<{ active: boolean }, unknown>(filter)).toBe(
+        "active IN (true, false)"
+      );
     });
 
     test("should handle boolean notIn operation", () => {
       const filter = { active: { notIn: [true] } } as any;
       expect(constructFilterString(filter)).toBe("active NOT IN (true)");
     });
+  });
+
+  test("accepts multiple members of literal unions in content and metadata filters", () => {
+    const filter = constructFilterString<
+      { status: "draft" | "published" },
+      { priority?: 1 | 2 | 3 }
+    >({
+      AND: [
+        { status: { in: ["draft", "published"] } },
+        { "@metadata.priority": { notIn: [1, 2] } },
+      ],
+    });
+    expect(filter).toBe("(status IN ('draft', 'published') AND @metadata.priority NOT IN (1, 2))");
   });
 
   // Array operations tests
