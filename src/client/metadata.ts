@@ -36,12 +36,12 @@ const operationMap: Record<string, string> = {
   notContains: "NOT CONTAINS",
 };
 
-type ValidOperations<T> = T extends number
-  ? MutuallyExclusives<NumberOperation, T>
+type ValidOperations<T, Field = T> = T extends number
+  ? MutuallyExclusives<NumberOperation, Extract<Field, number>>
   : T extends string
-    ? MutuallyExclusives<StringOperation, T>
+    ? MutuallyExclusives<StringOperation, Extract<Field, string>>
     : T extends boolean
-      ? MutuallyExclusives<BooleanOperation, T>
+      ? MutuallyExclusives<BooleanOperation, Extract<Field, boolean>>
       : T extends any[]
         ? MutuallyExclusives<ArrayOperation, any>
         : never;
